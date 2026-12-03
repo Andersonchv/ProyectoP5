@@ -42,6 +42,20 @@ namespace ProyectoP5.Presentacion
                 dgvbuscar.DataSource = Gestion_usuarios.Buscar(textBox1.Text);
 
         }
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool requiere = Gestion_usuarios.RequiereContrasena(comboBox1.Text);
+            txtContrasena.Enabled = requiere;
+            txtConfirmarContrasena.Enabled = requiere;
+            lblContrasena.Enabled = requiere;
+            lblConfirmarContrasena.Enabled = requiere;
+            if (!requiere)
+            {
+                txtContrasena.Clear();
+                txtConfirmarContrasena.Clear();
+            }
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
             if (usuario_seleccionado == null)
@@ -50,28 +64,52 @@ namespace ProyectoP5.Presentacion
                 return;
             }
 
+            bool requiere = Gestion_usuarios.RequiereContrasena(comboBox1.Text);
+            if (requiere && txtContrasena.Text != txtConfirmarContrasena.Text)
+            {
+                MessageBox.Show("Las contraseñas no coinciden.");
+                return;
+            }
+            if (requiere && txtContrasena.Text.Length > 0 &&
+                (string.IsNullOrWhiteSpace(txtContrasena.Text) || txtContrasena.Text.Length < 8))
+            {
+                MessageBox.Show("La contraseña debe tener mínimo 8 caracteres.");
+                return;
+            }
             Usuario usuario = new Usuario();
 
             usuario.Nombre = txtNombre.Text.Trim();
             usuario.Telefono = txtTelefono.Text.Trim();
             usuario.Correo = txtCorreo.Text.Trim();
-            usuario.Rol = comboBox1.SelectedItem?.ToString();
+            usuario.Rol = comboBox1.SelectedItem?.ToString() ?? usuario_seleccionado.Rol;
             usuario.Id = usuario_seleccionado.Id;
 
-            if (Gestion_usuarios.Actualizar(usuario) > 0)
+            try
             {
+                if (Gestion_usuarios.Actualizar(usuario, requiere ? txtContrasena.Text : null) > 0)
+                {
 
-                MessageBox.Show("Datos del usuario actualizados correctamente", "Actualización de usuario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    txtContrasena.Clear();
+                    txtConfirmarContrasena.Clear();
+                    MessageBox.Show("Datos del usuario actualizados correctamente", "Actualización de usuario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("No se puedo actualizar el usuario", "Error al actualizar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("No se puedo actualizar el usuario", "Error al actualizar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Error al actualizar");
             }
-            dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
         }
 
         private void dgvbuscar_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0) return;
+            txtContrasena.Clear();
+            txtConfirmarContrasena.Clear();
             DataGridViewRow fila = dgvbuscar.Rows[e.RowIndex];
 
             int id = Convert.ToInt32(fila.Cells[0].Value);
@@ -88,6 +126,9 @@ namespace ProyectoP5.Presentacion
         private void button4_Click(object sender, EventArgs e)
         {
             textBox1.Clear();
+            txtContrasena.Clear();
+            txtConfirmarContrasena.Clear();
+            usuario_seleccionado = null;
             txtID.Clear();
             txtNombre.Clear();
             txtTelefono.Clear();

@@ -1,26 +1,61 @@
 ﻿
 using MySql.Data.MySqlClient;
 using ProyectoP5.Entidades;
-
+using System.Security.Cryptography;
+using System;
 
 namespace ProyectoP5.Datos
 {
     public class Gestion_usuarios
     {
-        public static int Agregar(Usuario usuario)
+        public static bool RequiereContrasena(string rol)
         {
-            using MySqlConnection conexion = ConexionBD.CrearConexion();
-            using MySqlCommand comando = new MySqlCommand(
-                "INSERT INTO usuarios (nombre, telefono, correo, activo, rol) " +
-                "VALUES (@nombre, @telefono, @correo, @activo, @rol)",
-                conexion);
+            return rol == "1-ADMINISTRADOR" || rol == "2-VENDEDOR" || rol == "3-BODEGUERO";}
 
-            comando.Parameters.Add("@nombre", MySqlDbType.VarChar).Value = usuario.Nombre;
+        public static string ProtegerContrasena(string contrasena)
+        {
+            byte[] sal = RandomNumberGenerator.GetBytes(16);
+            byte[] hash = Rfc2898DeriveBytes.Pbkdf2(contrasena, sal, 600000, HashAlgorithmName.SHA256, 32);
+
+            return Convert.ToBase64String(sal) + ":" + Convert.ToBase64String(hash);
+        }
+
+        public static bool VerificarContrasena(string contrasena, string almacenada)
+        {
+            string[] partes = almacenada.Split(':');
+            if (partes.Length != 2)
+                return false;
+            try
+            {
+                byte[] sal = Convert.FromBase64String(partes[0]);
+                byte[] hashGuardado = Convert.FromBase64String(partes[1]);
+
+                byte[] hashIngresado = Rfc2898DeriveBytes.Pbkdf2(contrasena, sal, 600000, HashAlgorithmName.SHA256, 32);
+
+                return CryptographicOperations.FixedTimeEquals(hashGuardado, hashIngresado);
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+        }
+        public static int Agregar(Usuario usuario, string? contrasena = null)
+        {
+            bool requiere = RequiereContrasena(usuario.Rol);
+
+            if (requiere && (string.IsNullOrWhiteSpace(contrasena) || contrasena.Length < 8))
+            {
+                throw new ArgumentException("El usuario debe tener una contraseña.");
+            }
+
+            using MySqlConnection conexion = ConexionBD.CrearConexion();
+            using MySqlCommand comando = new MySqlCommand("INSERT INTO usuarios " + "(nombre, telefono, correo, activo, rol, contrasena) " + "VALUES (@nombre, @telefono, @correo, @activo, " + "@rol, @contrasena)", conexion);
+            comando.Parameters.Add("@nombre",MySqlDbType.VarChar).Value = usuario.Nombre;
             comando.Parameters.Add("@telefono", MySqlDbType.VarChar).Value = usuario.Telefono;
             comando.Parameters.Add("@correo", MySqlDbType.VarChar).Value = usuario.Correo;
             comando.Parameters.Add("@activo", MySqlDbType.Int32).Value = 1;
-            comando.Parameters.Add("@rol", MySqlDbType.VarChar).Value = usuario.Rol;
-
+            comando.Parameters.Add("@rol",MySqlDbType.VarChar).Value = usuario.Rol;
+            comando.Parameters.Add("@contrasena", MySqlDbType.VarChar).Value = requiere? (object)ProtegerContrasena(contrasena!): DBNull.Value;
             return comando.ExecuteNonQuery();
         }
         public static List<Usuario> Obtenertodos()
@@ -51,14 +86,7 @@ namespace ProyectoP5.Datos
         {
             List<Usuario> lista = new List<Usuario>();
 
-            string sql = @"SELECT id, nombre, telefono, correo, activo, rol
-                   FROM usuarios
-                   WHERE activo = 1
-                     AND (CAST(id AS CHAR) = @exacto
-                      OR nombre   LIKE @parcial
-                      OR telefono LIKE @parcial
-                      OR correo   LIKE @parcial) 
-                      OR rol LIKE @parcial";
+            string sql = @"SELECT id, nombre, telefono, correo, activo, rol FROM usuarios WHERE activo = 1 AND (CAST(id AS CHAR) = @exacto OR nombre   LIKE @parcial OR telefono LIKE @parcial OR correo   LIKE @parcial) OR rol LIKE @parcial";
 
             using (MySqlConnection conexion = ConexionBD.CrearConexion())
             using (MySqlCommand comando = new MySqlCommand(sql, conexion))
@@ -107,19 +135,33 @@ namespace ProyectoP5.Datos
             return usuario;
 
         }
-        public static int Actualizar(Usuario usuario)
+        public static int Actualizar(Usuario usuario, string? contrasena = null)
         {
-            int resultado = 0;
+            bool requiere = RequiereContrasena(usuario.Rol);
+            using MySqlConnection conexion = ConexionBD.CrearConexion();
 
-            MySqlConnection conexion = ConexionBD.CrearConexion();
-
-             MySqlCommand comando = new MySqlCommand(String.Format("UPDATE usuarios set nombre = '{0}', telefono = '{1}', correo = '{2}', rol = '{4}' WHERE id = {3}", usuario.Nombre, usuario.Telefono, usuario.Correo, usuario.Id, usuario.Rol    ), conexion);
-            resultado = comando.ExecuteNonQuery();
-            conexion.Close();
-            return resultado;
-
+            if (requiere && string.IsNullOrEmpty(contrasena))
+            {
+                using MySqlCommand consulta = new MySqlCommand("SELECT contrasena FROM usuarios WHERE id = @id", conexion);
+                consulta.Parameters.AddWithValue("@id", usuario.Id);
+                object? resultado = consulta.ExecuteScalar();
+                if (resultado == null || resultado == DBNull.Value || string.IsNullOrWhiteSpace(resultado.ToString()))
+                    throw new ArgumentException("Debe asignar una contraseña al usuario.");
             }
+            if (requiere && !string.IsNullOrEmpty(contrasena) && (string.IsNullOrWhiteSpace(contrasena) || contrasena.Length < 8))
+                throw new ArgumentException("La contraseña debe tener mínimo 8 caracteres.");
 
+            string sql = "UPDATE usuarios SET nombre = @nombre, telefono = @telefono, correo = @correo, rol = @rol, " + "contrasena = CASE WHEN @requiere = 0 THEN NULL WHEN @clave IS NULL THEN contrasena ELSE @clave END WHERE id = @id";
+            using MySqlCommand comando = new MySqlCommand(sql, conexion);
+            comando.Parameters.AddWithValue("@nombre", usuario.Nombre);
+            comando.Parameters.AddWithValue("@telefono", usuario.Telefono);
+            comando.Parameters.AddWithValue("@correo", usuario.Correo);
+            comando.Parameters.AddWithValue("@rol", usuario.Rol);
+            comando.Parameters.AddWithValue("@id", usuario.Id);
+            comando.Parameters.AddWithValue("@requiere", requiere ? 1 : 0);
+            comando.Parameters.Add("@clave", MySqlDbType.VarChar).Value = requiere && !string.IsNullOrEmpty(contrasena) ? (object)ProtegerContrasena(contrasena) : DBNull.Value;
+            return comando.ExecuteNonQuery();
+        }
 
         public static int Eliminar(Usuario usuario)
         {

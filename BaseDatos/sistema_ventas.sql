@@ -7,6 +7,9 @@
 -- Versión del servidor: 8.4.3
 -- Versión de PHP: 8.3.30
 
+CREATE DATABASE IF NOT EXISTS `sistema_ventas` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `sistema_ventas`;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -58,7 +61,7 @@ CREATE TABLE `detalle_venta` (
   `cantidad` int NOT NULL,
   `precio_unitario` decimal(12,2) NOT NULL,
   `subtotal` decimal(12,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -76,7 +79,7 @@ CREATE TABLE `productos` (
   `marca` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `stock` int NOT NULL DEFAULT '0',
   `activo` tinyint(1) NOT NULL DEFAULT '1'
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `productos`
@@ -168,22 +171,19 @@ CREATE TABLE `usuarios` (
   `telefono` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `correo` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT '1',
-  `rol` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `rol` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `contrasena` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id`, `nombre`, `telefono`, `correo`, `activo`, `rol`) VALUES
-(1, 'Ana Rodríguez', '8888-1111', 'ana@example.com', 0, ''),
-(2, 'Carlos Méndez', '8888-2222', 'carlos@example.com', 1, ''),
-(3, 'María Vargas', '8888-3333', 'maria@example.com', 0, ''),
-(4, 'PEDRO2', '1221', 'RERNU', 1, ''),
-(5, 'ANDERSON', '8888', 'NAUDGUE@.COM', 1, ''),
-(6, 'pedro', '11111', 'sashdi@', 1, ''),
-(7, 'pedro', 'a', 'a', 1, '1-ADMINISTRADOR'),
-(8, 'newuirh', 'hbfeuhfi', 'njedghbfouiwerg', 1, '3-BODEGUERO');
+INSERT INTO `usuarios` (`id`, `nombre`, `telefono`, `correo`, `activo`, `rol`, `contrasena`) VALUES
+(1, 'admin', '8000-0001', 'admin@example.com', 1, '1-ADMINISTRADOR', 'dBzAO9Hlb4+8HK0kNtteYQ==:akxyfg5Kxuvpktt350c8zhEnldS7luPS3powfShOze8='),
+(2, 'vendedor', '8000-0002', 'vendedor@example.com', 1, '2-VENDEDOR', '4qcOv6J99AzmB5an6LtFbA==:gMB3a1c5qFNh4k00Se53MJfgQiOQJpJWoa+qx4IKqLk='),
+(3, 'bodeguero', '8000-0003', 'bodeguero@example.com', 1, '3-BODEGUERO', 'UqMHgLSxaiDHdaImvcajew==:plr3uMgqHxZ1q+TceFb2kO1wmV2jm9L+FubPOXh2LT0='),
+(4, 'cliente', '8000-0004', 'cliente@example.com', 1, '4-CLIENTE', NULL);
 
 -- --------------------------------------------------------
 
@@ -281,7 +281,7 @@ ALTER TABLE `productos`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `ventas`

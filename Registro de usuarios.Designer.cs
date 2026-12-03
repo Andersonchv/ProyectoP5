@@ -43,102 +43,131 @@
             conexionBDBindingSource = new BindingSource(components);
             button3 = new Button();
             ((System.ComponentModel.ISupportInitialize)conexionBDBindingSource).BeginInit();
+            lblContrasena = new Label();
+            lblConfirmarContrasena = new Label();
+            txtContrasena = new TextBox();
+            txtConfirmarContrasena = new TextBox();
             SuspendLayout();
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(91, 75);
+
+            label2.Location = new Point(30, 105);
             label2.Name = "label2";
-            label2.Size = new Size(54, 15);
+
+            label2.Size = new Size(390, 24);
             label2.TabIndex = 0;
             label2.Text = "Nombre ";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(249, 76);
+
+            label3.Location = new Point(460, 105);
             label3.Name = "label3";
-            label3.Size = new Size(53, 15);
+
+            label3.Size = new Size(390, 24);
             label3.TabIndex = 1;
             label3.Text = "Teléfono";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(416, 76);
+
+            label4.Location = new Point(30, 200);
             label4.Name = "label4";
-            label4.Size = new Size(108, 15);
+
+            label4.Size = new Size(390, 24);
             label4.TabIndex = 2;
             label4.Text = "Correo electrónico ";
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(91, 93);
+
+            textBox2.Location = new Point(30, 135);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
+
+            textBox2.Size = new Size(390, 30);
             textBox2.TabIndex = 3;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(249, 94);
+
+            textBox3.Location = new Point(460, 135);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
+
+            textBox3.Size = new Size(390, 30);
             textBox3.TabIndex = 4;
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(416, 94);
+
+            textBox4.Location = new Point(30, 230);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(100, 23);
+
+            textBox4.Size = new Size(390, 30);
             textBox4.TabIndex = 5;
             // 
             // button1
             // 
-            button1.Location = new Point(28, 22);
+
+            button1.Location = new Point(30, 390);
             button1.Name = "button1";
-            button1.Size = new Size(70, 24);
+
+            button1.Size = new Size(185, 40);
             button1.TabIndex = 6;
-            button1.Text = "Regresar";
-            button1.UseVisualStyleBackColor = true;
+
+            button1.Text = "Atrás al menú";
+
             button1.Click += button1_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(416, 289);
+
+            button2.Location = new Point(665, 390);
             button2.Name = "button2";
-            button2.Size = new Size(126, 48);
+
+            button2.Size = new Size(185, 40);
             button2.TabIndex = 7;
             button2.Text = "Registrar";
-            button2.UseVisualStyleBackColor = true;
+
             button2.Click += button2_Click;
             // 
             // label5
             // 
-            label5.Font = new Font("Arial", 20.25F);
-            label5.Location = new Point(180, 9);
+
+            label5.Location = new Point(30, 20);
             label5.Name = "label5";
-            label5.Size = new Size(429, 67);
+
+            label5.Size = new Size(780, 48);
             label5.TabIndex = 8;
-            label5.Text = "REGISTRO DE USUARIO";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
+
+            label5.Text = "REGISTRO DE USUARIOS";
+
+            label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtPerfil
             // 
             txtPerfil.AutoSize = true;
-            txtPerfil.Location = new Point(575, 72);
+
+            txtPerfil.Location = new Point(460, 200);
             txtPerfil.Name = "txtPerfil";
-            txtPerfil.Size = new Size(34, 15);
+
+            txtPerfil.Size = new Size(390, 24);
             txtPerfil.TabIndex = 9;
             txtPerfil.Text = "Perfil";
             // 
             // comboBox1
             // 
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "1-ADMINISTRADOR", "2-VENDEDOR", "3-BODEGUERO", "4-CLIENTE" });
-            comboBox1.Location = new Point(578, 93);
+
+            comboBox1.Location = new Point(460, 230);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(104, 23);
+
+            comboBox1.Size = new Size(390, 30);
             comboBox1.TabIndex = 10;
             // 
             // conexionBDBindingSource
@@ -147,19 +176,50 @@
             // 
             // button3
             // 
-            button3.Location = new Point(249, 289);
+
+            button3.Location = new Point(460, 390);
             button3.Name = "button3";
-            button3.Size = new Size(126, 48);
+
+            button3.Size = new Size(185, 40);
             button3.TabIndex = 11;
             button3.Text = "Limpiar";
-            button3.UseVisualStyleBackColor = true;
+
             button3.Click += button3_Click;
             // 
             // Registrodeusuarios
             // 
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(800, 450);
+
+            ClientSize = new Size(880, 460);
             Controls.Add(button3);
+            lblContrasena.AutoSize = true;
+            lblContrasena.Name = "lblContrasena";
+            lblContrasena.Text = "Contraseña";
+            lblContrasena.Location = new Point(30, 280);
+            lblContrasena.Enabled = false;
+            txtContrasena.Name = "txtContrasena";
+            txtContrasena.Location = new Point(30, 306);
+            txtContrasena.Size = new Size(390, 30);
+            txtContrasena.UseSystemPasswordChar = true;
+            txtContrasena.MaxLength = 128;
+            txtContrasena.Enabled = false;
+            txtContrasena.TabIndex = 20;
+            Controls.Add(lblContrasena);
+            Controls.Add(txtContrasena);
+            lblConfirmarContrasena.AutoSize = true;
+            lblConfirmarContrasena.Name = "lblConfirmarContrasena";
+            lblConfirmarContrasena.Text = "Confirmar contraseña";
+            lblConfirmarContrasena.Location = new Point(460, 280);
+            lblConfirmarContrasena.Enabled = false;
+            txtConfirmarContrasena.Name = "txtConfirmarContrasena";
+            txtConfirmarContrasena.Location = new Point(460, 306);
+            txtConfirmarContrasena.Size = new Size(390, 30);
+            txtConfirmarContrasena.UseSystemPasswordChar = true;
+            txtConfirmarContrasena.MaxLength = 128;
+            txtConfirmarContrasena.Enabled = false;
+            txtConfirmarContrasena.TabIndex = 21;
+            Controls.Add(lblConfirmarContrasena);
+            Controls.Add(txtConfirmarContrasena);
             Controls.Add(comboBox1);
             Controls.Add(txtPerfil);
             Controls.Add(label5);
@@ -172,11 +232,45 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Name = "Registrodeusuarios";
+
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "REGISTRO DE USUARIOS ";
+
+            Text = "NexoVentas - REGISTRO DE USUARIOS";
             FormClosed += Registrodeusuarios_FormClosed;
             Load += Form2_Load;
             ((System.ComponentModel.ISupportInitialize)conexionBDBindingSource).EndInit();
+            button1.BackColor = Color.FromArgb(52, 73, 94);
+            button1.ForeColor = Color.White;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.UseVisualStyleBackColor = false;
+            button1.Font = new Font("Segoe UI", 10F);
+            button1.TextAlign = ContentAlignment.MiddleCenter;
+            button2.BackColor = Color.FromArgb(30, 135, 75);
+            button2.ForeColor = Color.White;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.UseVisualStyleBackColor = false;
+            button2.Font = new Font("Segoe UI", 10F);
+            button2.TextAlign = ContentAlignment.MiddleCenter;
+
+            label5.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+
+            label5.ForeColor = Color.FromArgb(35, 55, 85);
+            button3.BackColor = Color.FromArgb(110, 120, 130);
+            button3.ForeColor = Color.White;
+            button3.FlatStyle = FlatStyle.Flat;
+            button3.UseVisualStyleBackColor = false;
+            button3.Font = new Font("Segoe UI", 10F);
+            button3.TextAlign = ContentAlignment.MiddleCenter;
+            Font = new Font("Segoe UI", 10F);
+            BackColor = Color.FromArgb(245, 247, 250);
+            button1.FlatAppearance.BorderSize = 0;
+            button1.Cursor = Cursors.Hand;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.Cursor = Cursors.Hand;
+            button3.FlatAppearance.BorderSize = 0;
+            button3.Cursor = Cursors.Hand;
+            label5.AutoSize = false;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -194,6 +288,10 @@
         private Label label5;
         private Label txtPerfil;
         private ComboBox comboBox1;
+        private Label lblContrasena;
+        private Label lblConfirmarContrasena;
+        private TextBox txtContrasena;
+        private TextBox txtConfirmarContrasena;
         private BindingSource conexionBDBindingSource;
         private Button button3;
     }

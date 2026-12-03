@@ -1,44 +1,257 @@
-﻿
-namespace ProyectoP5
+﻿namespace ProyectoP5
 {
     partial class FrmVentas
     {
-        /// <summary>
-        /// Contenedor de componentes del formulario.
-        /// </summary>
         private System.ComponentModel.IContainer? components = null;
-
-        /// <summary>
-        /// Libera los recursos utilizados.
-        /// </summary>
-        /// <param name="disposing">
-        /// Indica si se deben liberar los recursos administrados.
-        /// </param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                components?.Dispose();
-            }
-
+            if (disposing) components?.Dispose();
             base.Dispose(disposing);
         }
 
-        /// <summary>
-        /// Inicializa los componentes del formulario.
-        /// Los controles visuales se crean en CrearInterfaz().
-        /// </summary>
         private void InitializeComponent()
         {
+            lblTitulo = new Label();
+            lblFecha = new Label();
+            lblCliente = new Label();
+            cboClientes = new ComboBox();
+            btnActualizar = new Button();
+            lblProducto = new Label();
+            cboProductos = new ComboBox();
+            lblCantidad = new Label();
+            nudCantidad = new NumericUpDown();
+            btnAgregar = new Button();
+            lblPrecio = new Label();
+            lblStock = new Label();
+            lblDetalle = new Label();
+            dgvDetalles = new DataGridView();
+            btnEliminar = new Button();
+            btnLimpiar = new Button();
+            lblTotal = new Label();
+            btnMenuPrincipal = new Button();
+            lblEstado = new Label();
+            btnRegistrar = new Button();
             SuspendLayout();
-            // 
-            // FrmVentas
-            // 
-            ClientSize = new Size(459, 459);
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDetalles).BeginInit();
+
+            Text = "NexoVentas - Módulo de Ventas";
+
+            StartPosition = FormStartPosition.CenterScreen;
+            ClientSize = new Size(1000, 735);
+            MinimumSize = new Size(1000, 770);
+            BackColor = Color.FromArgb(245, 247, 250);
+            Font = new Font("Segoe UI", 10);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Text = "REGISTRO DE VENTAS";
+            lblTitulo.Location = new Point(30, 20);
+            lblTitulo.Size = new Size(650, 45);
+            lblTitulo.Font = new Font(
+                                "Segoe UI", 22, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.FromArgb(35, 55, 85);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Text = "Fecha:";
+            lblFecha.Location = new Point(745, 35);
+            lblFecha.Size = new Size(220, 30);
+            lblFecha.TextAlign = ContentAlignment.MiddleRight;
+            lblFecha.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblCliente.Name = "lblCliente";
+            lblCliente.Text = "Cliente:";
+            lblCliente.Location = new Point(30, 95);
+            lblCliente.AutoSize = true;
+            cboClientes.Name = "cboClientes";
+            cboClientes.TabIndex = 0;
+            cboClientes.Location = new Point(30, 125);
+            cboClientes.Size = new Size(500, 32);
+            cboClientes.DropDownStyle = ComboBoxStyle.DropDownList;
+            btnActualizar.Name = "btnActualizar";
+            btnActualizar.TabIndex = 1;
+            btnActualizar.Text = "Actualizar productos";
+            btnActualizar.Location = new Point(750, 120);
+            btnActualizar.Size = new Size(215, 42);
+            btnActualizar.BackColor = Color.FromArgb(70, 85, 105);
+            btnActualizar.ForeColor = Color.White;
+            btnActualizar.FlatStyle = FlatStyle.Flat;
+            btnActualizar.UseVisualStyleBackColor = false;
+            btnActualizar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblProducto.Name = "lblProducto";
+            lblProducto.Text = "Producto:";
+            lblProducto.Location = new Point(30, 195);
+            lblProducto.AutoSize = true;
+            cboProductos.Name = "cboProductos";
+            cboProductos.TabIndex = 2;
+            cboProductos.Location = new Point(30, 225);
+            cboProductos.Size = new Size(550, 32);
+            cboProductos.DropDownStyle = ComboBoxStyle.DropDownList;
+            lblCantidad.Name = "lblCantidad";
+            lblCantidad.Text = "Cantidad:";
+            lblCantidad.Location = new Point(610, 195);
+            lblCantidad.AutoSize = true;
+            nudCantidad.Name = "nudCantidad";
+            nudCantidad.TabIndex = 3;
+            nudCantidad.Location = new Point(610, 225);
+            nudCantidad.Size = new Size(110, 32);
+            nudCantidad.Minimum = 1;
+            nudCantidad.Maximum = 100000;
+            nudCantidad.Value = 1;
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.TabIndex = 4;
+            btnAgregar.Text = "Agregar producto";
+            btnAgregar.Location = new Point(745, 220);
+            btnAgregar.Size = new Size(220, 42);
+            btnAgregar.BackColor = Color.FromArgb(30, 110, 205);
+            btnAgregar.ForeColor = Color.White;
+            btnAgregar.FlatStyle = FlatStyle.Flat;
+            btnAgregar.UseVisualStyleBackColor = false;
+            btnAgregar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblPrecio.Name = "lblPrecio";
+            lblPrecio.Text = "Precio: ₡0.00";
+            lblPrecio.Location = new Point(30, 275);
+            lblPrecio.Size = new Size(260, 30);
+            lblPrecio.ForeColor = Color.FromArgb(50, 70, 90);
+            lblStock.Name = "lblStock";
+            lblStock.Text = "Stock disponible: 0";
+            lblStock.Location = new Point(310, 275);
+            lblStock.Size = new Size(300, 30);
+            lblStock.ForeColor = Color.FromArgb(50, 70, 90);
+            lblDetalle.Name = "lblDetalle";
+            lblDetalle.Text = "PRODUCTOS DE LA VENTA";
+            lblDetalle.Location = new Point(30, 325);
+            lblDetalle.Size = new Size(450, 30);
+            lblDetalle.Font = new Font(
+                                "Segoe UI", 12, FontStyle.Bold);
+            dgvDetalles.Name = "dgvDetalles";
+            dgvDetalles.TabIndex = 5;
+            dgvDetalles.Location = new Point(30, 365);
+            dgvDetalles.Size = new Size(935, 205);
+            dgvDetalles.ReadOnly = true;
+            dgvDetalles.AllowUserToAddRows = false;
+            dgvDetalles.AllowUserToDeleteRows = false;
+            dgvDetalles.AllowUserToResizeRows = false;
+            dgvDetalles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDetalles.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvDetalles.MultiSelect = false;
+            dgvDetalles.RowHeadersVisible = false;
+            dgvDetalles.BackgroundColor = Color.White;
+            dgvDetalles.BorderStyle = BorderStyle.FixedSingle;
+            dgvDetalles.Anchor = AnchorStyles.Top |
+                                     AnchorStyles.Left |
+                                     AnchorStyles.Right;
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.TabIndex = 6;
+            btnEliminar.Text = "Quitar seleccionado";
+            btnEliminar.Location = new Point(30, 590);
+            btnEliminar.Size = new Size(200, 40);
+            btnEliminar.BackColor = Color.FromArgb(175, 65, 65);
+            btnEliminar.ForeColor = Color.White;
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.UseVisualStyleBackColor = false;
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.TabIndex = 7;
+            btnLimpiar.Text = "Limpiar venta";
+            btnLimpiar.Location = new Point(245, 590);
+            btnLimpiar.Size = new Size(160, 40);
+            btnLimpiar.BackColor = Color.FromArgb(110, 120, 130);
+            btnLimpiar.ForeColor = Color.White;
+            btnLimpiar.FlatStyle = FlatStyle.Flat;
+            btnLimpiar.UseVisualStyleBackColor = false;
+            lblTotal.Name = "lblTotal";
+            lblTotal.Text = "TOTAL: ₡0.00";
+            lblTotal.Location = new Point(600, 590);
+            lblTotal.Size = new Size(365, 45);
+            lblTotal.Font = new Font(
+                                "Segoe UI", 17, FontStyle.Bold);
+            lblTotal.TextAlign = ContentAlignment.MiddleRight;
+            lblTotal.ForeColor = Color.FromArgb(25, 90, 55);
+            lblTotal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMenuPrincipal.Name = "btnMenuPrincipal";
+            btnMenuPrincipal.TabIndex = 8;
+            btnMenuPrincipal.Text = "Volver al menú";
+            btnMenuPrincipal.Location = new Point(30, 650);
+            btnMenuPrincipal.Size = new Size(200, 35);
+            btnMenuPrincipal.BackColor = Color.FromArgb(52, 73, 94);
+            btnMenuPrincipal.ForeColor = Color.White;
+            btnMenuPrincipal.FlatStyle = FlatStyle.Flat;
+            btnMenuPrincipal.UseVisualStyleBackColor = false;
+            btnMenuPrincipal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblEstado.Name = "lblEstado";
+            lblEstado.Text = "Listo para registrar ventas.";
+            lblEstado.Location = new Point(190, 700);
+            lblEstado.Size = new Size(500, 30);
+            lblEstado.ForeColor = Color.DimGray;
+            lblEstado.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRegistrar.Name = "btnRegistrar";
+            btnRegistrar.TabIndex = 9;
+            btnRegistrar.Text = "REGISTRAR VENTA";
+            btnRegistrar.Location = new Point(700, 650);
+            btnRegistrar.Size = new Size(265, 45);
+            btnRegistrar.BackColor = Color.FromArgb(30, 135, 75);
+            btnRegistrar.ForeColor = Color.White;
+            btnRegistrar.FlatStyle = FlatStyle.Flat;
+            btnRegistrar.UseVisualStyleBackColor = false;
+            btnRegistrar.Font = new Font(
+                                "Segoe UI", 11, FontStyle.Bold);
+            btnRegistrar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            btnMenuPrincipal.FlatAppearance.BorderSize = 0;
+            Controls.Add(lblTitulo);
+            Controls.Add(lblFecha);
+            Controls.Add(lblCliente);
+            Controls.Add(cboClientes);
+            Controls.Add(btnActualizar);
+            Controls.Add(lblProducto);
+            Controls.Add(cboProductos);
+            Controls.Add(lblCantidad);
+            Controls.Add(nudCantidad);
+            Controls.Add(btnAgregar);
+            Controls.Add(lblPrecio);
+            Controls.Add(lblStock);
+            Controls.Add(lblDetalle);
+            Controls.Add(dgvDetalles);
+            Controls.Add(btnEliminar);
+            Controls.Add(btnLimpiar);
+            Controls.Add(lblTotal);
+            Controls.Add(lblEstado);
+            Controls.Add(btnRegistrar);
+            Controls.Add(btnMenuPrincipal);
             Name = "FrmVentas";
-            Text = "Registro de Ventas";
             Load += FrmVentas_Load;
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDetalles).EndInit();
+            btnActualizar.FlatAppearance.BorderSize = 0;
+            btnActualizar.Cursor = Cursors.Hand;
+            btnAgregar.FlatAppearance.BorderSize = 0;
+            btnAgregar.Cursor = Cursors.Hand;
+            btnEliminar.FlatAppearance.BorderSize = 0;
+            btnEliminar.Cursor = Cursors.Hand;
+            btnLimpiar.FlatAppearance.BorderSize = 0;
+            btnLimpiar.Cursor = Cursors.Hand;
+            btnMenuPrincipal.Cursor = Cursors.Hand;
+            btnRegistrar.FlatAppearance.BorderSize = 0;
+            btnRegistrar.Cursor = Cursors.Hand;
             ResumeLayout(false);
+            PerformLayout();
         }
+
+        private Label lblTitulo = null!;
+        private Label lblFecha = null!;
+        private Label lblCliente = null!;
+        private ComboBox cboClientes = null!;
+        private Button btnActualizar = null!;
+        private Label lblProducto = null!;
+        private ComboBox cboProductos = null!;
+        private Label lblCantidad = null!;
+        private NumericUpDown nudCantidad = null!;
+        private Button btnAgregar = null!;
+        private Label lblPrecio = null!;
+        private Label lblStock = null!;
+        private Label lblDetalle = null!;
+        private DataGridView dgvDetalles = null!;
+        private Button btnEliminar = null!;
+        private Button btnLimpiar = null!;
+        private Label lblTotal = null!;
+        private Button btnMenuPrincipal = null!;
+        private Label lblEstado = null!;
+        private Button btnRegistrar = null!;
     }
 }

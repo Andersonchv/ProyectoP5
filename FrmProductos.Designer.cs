@@ -37,34 +37,34 @@
             btnEliminar = new Button();
             bntModificar = new Button();
             btnGuardar = new Button();
-            txtBuscar = new TextBoxRedondeado();
+            txtBuscar = new TextBox();
             dgvProductos = new DataGridView();
-            grpCaracteristicas = new RedondeoGroupBox();
-            nudMetros = new NumericUpDownRedondeado();
-            txtCompatibilidad = new TextBoxRedondeado();
-            txtConectores = new TextBoxRedondeado();
+            grpCaracteristicas = new GroupBox();
+            nudMetros = new NumericUpDown();
+            txtCompatibilidad = new TextBox();
+            txtConectores = new TextBox();
             lblConectores = new Label();
             lblCompatibilidad = new Label();
             lblMetros = new Label();
             chkMicrofono = new CheckBox();
-            txtTipoAlimentacion = new TextBoxRedondeado();
-            cmbTipoConexion = new ComboBoxRedondeado();
+            txtTipoAlimentacion = new TextBox();
+            cmbTipoConexion = new ComboBox();
             lblTipoConexion = new Label();
             lblTipoAlimentacion = new Label();
-            grpDatosGenerales = new RedondeoGroupBox();
-            txtDescripcion = new TextBoxRedondeado();
+            grpDatosGenerales = new GroupBox();
+            txtDescripcion = new TextBox();
             lblDescripcion = new Label();
-            cmbCategoria = new ComboBoxRedondeado();
+            cmbCategoria = new ComboBox();
             lblCategoria = new Label();
-            nudStock = new NumericUpDownRedondeado();
+            nudStock = new NumericUpDown();
             lblStock = new Label();
-            textMarca = new TextBoxRedondeado();
+            textMarca = new TextBox();
             lblMarca = new Label();
-            nudPrecio = new NumericUpDownRedondeado();
+            nudPrecio = new NumericUpDown();
             lblPrecio = new Label();
-            textNombre = new TextBoxRedondeado();
+            textNombre = new TextBox();
             lblNombre = new Label();
-            txtCodigo = new TextBoxRedondeado();
+            txtCodigo = new TextBox();
             lblCodigo = new Label();
             panelContenido.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
@@ -77,19 +77,24 @@
             // 
             // IblTitulo
             // 
-            IblTitulo.Anchor = AnchorStyles.Top;
-            IblTitulo.ForeColor = Color.Navy;
-            IblTitulo.Location = new Point(348, 9);
+
+            IblTitulo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            IblTitulo.Location = new Point(30, 8);
             IblTitulo.Margin = new Padding(6, 0, 6, 0);
             IblTitulo.Name = "IblTitulo";
-            IblTitulo.Size = new Size(382, 41);
+
+            IblTitulo.Size = new Size(950, 42);
             IblTitulo.TabIndex = 0;
+
             IblTitulo.Text = "GESTIÓN DE PRODUCTOS";
-            IblTitulo.TextAlign = ContentAlignment.MiddleCenter;
+
+            IblTitulo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panelContenido
             // 
-            panelContenido.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+
+            panelContenido.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             panelContenido.Controls.Add(button2);
             panelContenido.Controls.Add(btnMenuPrincipal);
             panelContenido.Controls.Add(btnBuscar);
@@ -114,91 +119,91 @@
             button2.Size = new Size(8, 8);
             button2.TabIndex = 19;
             button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+
             // 
             // btnMenuPrincipal
             // 
             btnMenuPrincipal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnMenuPrincipal.BackColor = Color.FromArgb(52, 73, 94);
-            btnMenuPrincipal.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnMenuPrincipal.ForeColor = Color.White;
+
+
+
             btnMenuPrincipal.Location = new Point(26, 910);
             btnMenuPrincipal.Name = "btnMenuPrincipal";
             btnMenuPrincipal.Size = new Size(159, 40);
             btnMenuPrincipal.TabIndex = 18;
             btnMenuPrincipal.Text = "Volver al menú";
-            btnMenuPrincipal.UseVisualStyleBackColor = false;
+
             btnMenuPrincipal.Click += btnMenuPrincipal_Click;
             // 
             // btnBuscar
             // 
-            btnBuscar.BackColor = Color.DodgerBlue;
-            btnBuscar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnBuscar.ForeColor = Color.White;
+
+
+
             btnBuscar.Location = new Point(588, 525);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(120, 40);
             btnBuscar.TabIndex = 17;
             btnBuscar.Text = "Buscar";
-            btnBuscar.UseVisualStyleBackColor = false;
+
             // 
             // bntLimpiar
             // 
-            bntLimpiar.BackColor = Color.DimGray;
-            bntLimpiar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            bntLimpiar.ForeColor = Color.White;
+
+
+
             bntLimpiar.Location = new Point(397, 525);
             bntLimpiar.Name = "bntLimpiar";
             bntLimpiar.Size = new Size(120, 40);
             bntLimpiar.TabIndex = 16;
             bntLimpiar.Text = "Limpiar";
-            bntLimpiar.UseVisualStyleBackColor = false;
+
             // 
             // btnEliminar
             // 
-            btnEliminar.BackColor = Color.Firebrick;
-            btnEliminar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnEliminar.ForeColor = Color.White;
+
+
+
             btnEliminar.Location = new Point(271, 525);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(120, 40);
             btnEliminar.TabIndex = 15;
             btnEliminar.Text = "Eliminar";
-            btnEliminar.UseVisualStyleBackColor = false;
+
             // 
             // bntModificar
             // 
-            bntModificar.BackColor = Color.RoyalBlue;
-            bntModificar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            bntModificar.ForeColor = Color.White;
+
+
+
             bntModificar.Location = new Point(145, 525);
             bntModificar.Name = "bntModificar";
             bntModificar.Size = new Size(120, 40);
             bntModificar.TabIndex = 14;
             bntModificar.Text = "Modificar";
-            bntModificar.UseVisualStyleBackColor = false;
+
             // 
             // btnGuardar
             // 
-            btnGuardar.BackColor = Color.ForestGreen;
-            btnGuardar.FlatStyle = FlatStyle.Flat;
-            btnGuardar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnGuardar.ForeColor = Color.White;
+
+
+
+
             btnGuardar.Location = new Point(21, 525);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(118, 40);
             btnGuardar.TabIndex = 13;
             btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = false;
+
             // 
             // txtBuscar
             // 
             txtBuscar.BackColor = Color.White;
-            txtBuscar.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            txtBuscar.Font = new Font("Segoe UI", 10F);
             txtBuscar.Location = new Point(714, 522);
             txtBuscar.Multiline = false;
             txtBuscar.Name = "txtBuscar";
-            txtBuscar.Padding = new Padding(10, 7, 10, 7);
+
             txtBuscar.Size = new Size(244, 43);
             txtBuscar.TabIndex = 12;
             // 
@@ -208,7 +213,7 @@
             dgvProductos.AllowUserToDeleteRows = false;
             dgvProductos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvProductos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvProductos.BackgroundColor = Color.White;
+
             dgvProductos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvProductos.Location = new Point(21, 590);
             dgvProductos.MultiSelect = false;
@@ -253,7 +258,7 @@
             nudMetros.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             nudMetros.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             nudMetros.Name = "nudMetros";
-            nudMetros.Padding = new Padding(10, 7, 10, 7);
+
             nudMetros.Size = new Size(222, 35);
             nudMetros.TabIndex = 10;
             nudMetros.ThousandsSeparator = false;
@@ -265,7 +270,7 @@
             txtCompatibilidad.Location = new Point(709, 129);
             txtCompatibilidad.Multiline = false;
             txtCompatibilidad.Name = "txtCompatibilidad";
-            txtCompatibilidad.Padding = new Padding(10, 7, 10, 7);
+
             txtCompatibilidad.Size = new Size(152, 35);
             txtCompatibilidad.TabIndex = 9;
             // 
@@ -275,7 +280,7 @@
             txtConectores.Location = new Point(130, 86);
             txtConectores.Multiline = false;
             txtConectores.Name = "txtConectores";
-            txtConectores.Padding = new Padding(10, 7, 10, 7);
+
             txtConectores.Size = new Size(295, 35);
             txtConectores.TabIndex = 5;
             // 
@@ -322,7 +327,7 @@
             txtTipoAlimentacion.Location = new Point(214, 129);
             txtTipoAlimentacion.Multiline = false;
             txtTipoAlimentacion.Name = "txtTipoAlimentacion";
-            txtTipoAlimentacion.Padding = new Padding(10, 7, 10, 7);
+
             txtTipoAlimentacion.Size = new Size(211, 35);
             txtTipoAlimentacion.TabIndex = 7;
             // 
@@ -391,7 +396,7 @@
             txtDescripcion.Location = new Point(124, 202);
             txtDescripcion.Multiline = true;
             txtDescripcion.Name = "txtDescripcion";
-            txtDescripcion.Padding = new Padding(10, 7, 10, 7);
+
             txtDescripcion.Size = new Size(789, 60);
             txtDescripcion.TabIndex = 13;
             // 
@@ -436,7 +441,7 @@
             nudStock.Maximum = new decimal(new int[] { 999999999, 0, 0, 0 });
             nudStock.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             nudStock.Name = "nudStock";
-            nudStock.Padding = new Padding(8, 10, 8, 10);
+
             nudStock.Size = new Size(247, 35);
             nudStock.TabIndex = 9;
             nudStock.ThousandsSeparator = true;
@@ -456,7 +461,7 @@
             textMarca.Location = new Point(672, 101);
             textMarca.Multiline = false;
             textMarca.Name = "textMarca";
-            textMarca.Padding = new Padding(10, 7, 10, 7);
+
             textMarca.Size = new Size(241, 35);
             textMarca.TabIndex = 7;
             // 
@@ -480,7 +485,7 @@
             nudPrecio.Maximum = new decimal(new int[] { 999999999, 0, 0, 0 });
             nudPrecio.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             nudPrecio.Name = "nudPrecio";
-            nudPrecio.Padding = new Padding(8, 10, 8, 10);
+
             nudPrecio.Size = new Size(247, 35);
             nudPrecio.TabIndex = 5;
             nudPrecio.ThousandsSeparator = true;
@@ -500,7 +505,7 @@
             textNombre.Location = new Point(672, 49);
             textNombre.Multiline = false;
             textNombre.Name = "textNombre";
-            textNombre.Padding = new Padding(10, 7, 10, 7);
+
             textNombre.Size = new Size(241, 35);
             textNombre.TabIndex = 3;
             // 
@@ -520,7 +525,7 @@
             txtCodigo.Location = new Point(93, 51);
             txtCodigo.Multiline = false;
             txtCodigo.Name = "txtCodigo";
-            txtCodigo.Padding = new Padding(10, 7, 10, 7);
+
             txtCodigo.Size = new Size(247, 35);
             txtCodigo.TabIndex = 1;
             // 
@@ -535,18 +540,20 @@
             // FrmProductos
             // 
             AutoScaleDimensions = new SizeF(18F, 41F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.Window;
+            AutoScaleMode = AutoScaleMode.None;
+
             ClientSize = new Size(1082, 1053);
             Controls.Add(panelContenido);
             Controls.Add(IblTitulo);
-            Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Font = new Font("Segoe UI", 10F);
             Location = new Point(41, 63);
             Margin = new Padding(6);
             MinimumSize = new Size(1100, 1100);
             Name = "FrmProductos";
+
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Gestión de Productos";
+
+            Text = "NexoVentas - Gestión de Productos";
             panelContenido.ResumeLayout(false);
             panelContenido.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
@@ -557,6 +564,112 @@
             grpDatosGenerales.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudStock).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPrecio).EndInit();
+
+            IblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+
+            IblTitulo.ForeColor = Color.FromArgb(35, 55, 85);
+            button2.BackColor = Color.FromArgb(30, 110, 205);
+            button2.ForeColor = Color.White;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.UseVisualStyleBackColor = false;
+            button2.Font = new Font("Segoe UI", 10F);
+            button2.TextAlign = ContentAlignment.MiddleCenter;
+            btnMenuPrincipal.BackColor = Color.FromArgb(52, 73, 94);
+            btnMenuPrincipal.ForeColor = Color.White;
+            btnMenuPrincipal.FlatStyle = FlatStyle.Flat;
+            btnMenuPrincipal.UseVisualStyleBackColor = false;
+            btnMenuPrincipal.Font = new Font("Segoe UI", 10F);
+            btnMenuPrincipal.TextAlign = ContentAlignment.MiddleCenter;
+            btnBuscar.BackColor = Color.FromArgb(30, 110, 205);
+            btnBuscar.ForeColor = Color.White;
+            btnBuscar.FlatStyle = FlatStyle.Flat;
+            btnBuscar.UseVisualStyleBackColor = false;
+            btnBuscar.Font = new Font("Segoe UI", 10F);
+            btnBuscar.TextAlign = ContentAlignment.MiddleCenter;
+            bntLimpiar.BackColor = Color.FromArgb(110, 120, 130);
+            bntLimpiar.ForeColor = Color.White;
+            bntLimpiar.FlatStyle = FlatStyle.Flat;
+            bntLimpiar.UseVisualStyleBackColor = false;
+            bntLimpiar.Font = new Font("Segoe UI", 10F);
+            bntLimpiar.TextAlign = ContentAlignment.MiddleCenter;
+            btnEliminar.BackColor = Color.FromArgb(175, 65, 65);
+            btnEliminar.ForeColor = Color.White;
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Font = new Font("Segoe UI", 10F);
+            btnEliminar.TextAlign = ContentAlignment.MiddleCenter;
+            bntModificar.BackColor = Color.FromArgb(30, 110, 205);
+            bntModificar.ForeColor = Color.White;
+            bntModificar.FlatStyle = FlatStyle.Flat;
+            bntModificar.UseVisualStyleBackColor = false;
+            bntModificar.Font = new Font("Segoe UI", 10F);
+            bntModificar.TextAlign = ContentAlignment.MiddleCenter;
+            btnGuardar.BackColor = Color.FromArgb(30, 135, 75);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.UseVisualStyleBackColor = false;
+            btnGuardar.Font = new Font("Segoe UI", 10F);
+            btnGuardar.TextAlign = ContentAlignment.MiddleCenter;
+            dgvProductos.BackgroundColor = Color.White;
+            BackColor = Color.FromArgb(245, 247, 250);
+            DataGridViewCellStyle estiloEncabezado = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloFila = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloAlterno = new DataGridViewCellStyle();
+
+            dgvProductos.EnableHeadersVisualStyles = false;
+
+            estiloEncabezado.BackColor =
+                Color.FromArgb(35, 55, 85);
+            estiloEncabezado.ForeColor = Color.White;
+            estiloEncabezado.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+            estiloEncabezado.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            dgvProductos.ColumnHeadersHeight = 38;
+            dgvProductos.ColumnHeadersHeightSizeMode =
+                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+            estiloFila.Font =
+                new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            estiloFila.ForeColor =
+                Color.FromArgb(45, 45, 45);
+            estiloFila.SelectionBackColor =
+                Color.FromArgb(0, 120, 215);
+            estiloFila.SelectionForeColor = Color.White;
+            estiloFila.Alignment =
+                DataGridViewContentAlignment.MiddleLeft;
+
+            estiloAlterno.BackColor =
+                Color.FromArgb(240, 245, 250);
+
+            dgvProductos.CellBorderStyle =
+                DataGridViewCellBorderStyle.Single;
+            dgvProductos.GridColor = Color.FromArgb(190, 200, 210);
+
+            dgvProductos.BorderStyle = BorderStyle.FixedSingle;
+
+            dgvProductos.RowTemplate.Height = 30;
+            dgvProductos.ColumnHeadersDefaultCellStyle = estiloEncabezado;
+            dgvProductos.DefaultCellStyle = estiloFila;
+            dgvProductos.AlternatingRowsDefaultCellStyle = estiloAlterno;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.Cursor = Cursors.Hand;
+            btnMenuPrincipal.FlatAppearance.BorderSize = 0;
+            btnMenuPrincipal.Cursor = Cursors.Hand;
+            btnBuscar.FlatAppearance.BorderSize = 0;
+            btnBuscar.Cursor = Cursors.Hand;
+            bntLimpiar.FlatAppearance.BorderSize = 0;
+            bntLimpiar.Cursor = Cursors.Hand;
+            btnEliminar.FlatAppearance.BorderSize = 0;
+            btnEliminar.Cursor = Cursors.Hand;
+            bntModificar.FlatAppearance.BorderSize = 0;
+            bntModificar.Cursor = Cursors.Hand;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.Cursor = Cursors.Hand;
+            IblTitulo.AutoSize = false;
+            AutoScroll = true;
+            panelContenido.BackColor = Color.FromArgb(245, 247, 250);
             ResumeLayout(false);
         }
 
@@ -564,34 +677,34 @@
 
         private Label IblTitulo;
         private Panel panelContenido;
-        private TextBoxRedondeado txtBuscar;
+        private TextBox txtBuscar;
         private DataGridView dgvProductos;
-        private RedondeoGroupBox grpCaracteristicas;
-        private NumericUpDownRedondeado nudMetros;
-        private TextBoxRedondeado txtCompatibilidad;
+        private GroupBox grpCaracteristicas;
+        private NumericUpDown nudMetros;
+        private TextBox txtCompatibilidad;
         private Label lblCompatibilidad;
-        private TextBoxRedondeado txtTipoAlimentacion;
+        private TextBox txtTipoAlimentacion;
         private Label lblTipoAlimentacion;
-        private TextBoxRedondeado txtConectores;
+        private TextBox txtConectores;
         private Label lblConectores;
         private Label lblMetros;
         private CheckBox chkMicrofono;
-        private ComboBoxRedondeado cmbTipoConexion;
+        private ComboBox cmbTipoConexion;
         private Label lblTipoConexion;
-        private RedondeoGroupBox grpDatosGenerales;
-        private TextBoxRedondeado txtDescripcion;
+        private GroupBox grpDatosGenerales;
+        private TextBox txtDescripcion;
         private Label lblDescripcion;
-        private ComboBoxRedondeado cmbCategoria;
+        private ComboBox cmbCategoria;
         private Label lblCategoria;
-        private NumericUpDownRedondeado nudStock;
+        private NumericUpDown nudStock;
         private Label lblStock;
-        private TextBoxRedondeado textMarca;
+        private TextBox textMarca;
         private Label lblMarca;
-        private NumericUpDownRedondeado nudPrecio;
+        private NumericUpDown nudPrecio;
         private Label lblPrecio;
-	    private TextBoxRedondeado textNombre;
+	    private TextBox textNombre;
         private Label lblNombre;
-	    private TextBoxRedondeado txtCodigo;
+	    private TextBox txtCodigo;
         private Label lblCodigo;
         private Button btnBuscar;
         private Button bntLimpiar;

@@ -37,66 +37,78 @@
             // 
             // lblTitulo
             // 
-            lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitulo.Location = new Point(324, 18);
+
+            lblTitulo.AutoSize = false;
+
+            lblTitulo.Location = new Point(30, 20);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(219, 32);
+
+            lblTitulo.Size = new Size(820, 48);
             lblTitulo.TabIndex = 0;
-            lblTitulo.Text = "Sistema de Ventas";
+
+            lblTitulo.Text = "NexoVentas | MENÚ PRINCIPAL";
             // 
             // btnProductos
             // 
-            btnProductos.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnProductos.Location = new Point(139, 184);
+
+            btnProductos.Location = new Point(30, 130);
             btnProductos.Margin = new Padding(3, 2, 3, 2);
             btnProductos.Name = "btnProductos";
-            btnProductos.Size = new Size(140, 41);
+
+            btnProductos.Size = new Size(400, 100);
             btnProductos.TabIndex = 1;
-            btnProductos.Text = "Productos";
-            btnProductos.UseVisualStyleBackColor = true;
+
+            btnProductos.Text = "PRODUCTOS";
+
             btnProductos.Click += btnProductos_Click;
             // 
             // btnVentas
             // 
-            btnVentas.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnVentas.Location = new Point(324, 184);
+
+            btnVentas.Location = new Point(450, 130);
             btnVentas.Margin = new Padding(3, 2, 3, 2);
             btnVentas.Name = "btnVentas";
-            btnVentas.Size = new Size(140, 41);
+
+            btnVentas.Size = new Size(400, 100);
             btnVentas.TabIndex = 2;
-            btnVentas.Text = "Ventas";
-            btnVentas.UseVisualStyleBackColor = true;
+
+            btnVentas.Text = "VENTAS";
+
             btnVentas.Click += btnVentas_Click;
             // 
             // btnUsuarios
             // 
-            btnUsuarios.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUsuarios.Location = new Point(503, 184);
+
+            btnUsuarios.Location = new Point(30, 260);
             btnUsuarios.Margin = new Padding(3, 2, 3, 2);
             btnUsuarios.Name = "btnUsuarios";
-            btnUsuarios.Size = new Size(140, 41);
+
+            btnUsuarios.Size = new Size(400, 100);
             btnUsuarios.TabIndex = 3;
-            btnUsuarios.Text = "Usuarios";
-            btnUsuarios.UseVisualStyleBackColor = true;
+
+            btnUsuarios.Text = "USUARIOS";
+
             btnUsuarios.Click += btnUsuarios_Click;
             // 
             // button1
             // 
-            button1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            button1.Location = new Point(682, 184);
+
+            button1.Location = new Point(450, 260);
             button1.Name = "button1";
-            button1.Size = new Size(140, 41);
+
+            button1.Size = new Size(400, 100);
             button1.TabIndex = 4;
-            button1.Text = "Reportes ";
-            button1.UseVisualStyleBackColor = true;
+
+            button1.Text = "REPORTES";
+
             button1.Click += button1_Click;
             // 
             // FrmMenuPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(945, 434);
+
+            ClientSize = new Size(880, 460);
             Controls.Add(button1);
             Controls.Add(btnUsuarios);
             Controls.Add(btnVentas);
@@ -104,10 +116,56 @@
             Controls.Add(lblTitulo);
             Margin = new Padding(3, 2, 3, 2);
             Name = "FrmMenuPrincipal";
+
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sistema de Ventas";
-            WindowState = FormWindowState.Maximized;
+
+            Text = "NexoVentas - Menú principal";
+
+            WindowState = FormWindowState.Normal;
             Load += FrmMenuPrincipal_Load;
+
+            lblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+
+            lblTitulo.ForeColor = Color.FromArgb(35, 55, 85);
+            btnProductos.BackColor = Color.FromArgb(30, 110, 205);
+            btnProductos.ForeColor = Color.White;
+            btnProductos.FlatStyle = FlatStyle.Flat;
+            btnProductos.UseVisualStyleBackColor = false;
+
+            btnProductos.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            btnProductos.TextAlign = ContentAlignment.MiddleCenter;
+            btnVentas.BackColor = Color.FromArgb(30, 110, 205);
+            btnVentas.ForeColor = Color.White;
+            btnVentas.FlatStyle = FlatStyle.Flat;
+            btnVentas.UseVisualStyleBackColor = false;
+
+            btnVentas.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            btnVentas.TextAlign = ContentAlignment.MiddleCenter;
+            btnUsuarios.BackColor = Color.FromArgb(30, 110, 205);
+            btnUsuarios.ForeColor = Color.White;
+            btnUsuarios.FlatStyle = FlatStyle.Flat;
+            btnUsuarios.UseVisualStyleBackColor = false;
+
+            btnUsuarios.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            btnUsuarios.TextAlign = ContentAlignment.MiddleCenter;
+            button1.BackColor = Color.FromArgb(30, 110, 205);
+            button1.ForeColor = Color.White;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.UseVisualStyleBackColor = false;
+
+            button1.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            button1.TextAlign = ContentAlignment.MiddleCenter;
+            Font = new Font("Segoe UI", 10F);
+            BackColor = Color.FromArgb(245, 247, 250);
+            btnProductos.FlatAppearance.BorderSize = 0;
+            btnProductos.Cursor = Cursors.Hand;
+            btnVentas.FlatAppearance.BorderSize = 0;
+            btnVentas.Cursor = Cursors.Hand;
+            btnUsuarios.FlatAppearance.BorderSize = 0;
+            btnUsuarios.Cursor = Cursors.Hand;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.Cursor = Cursors.Hand;
+            lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
             ResumeLayout(false);
             PerformLayout();
         }

@@ -30,9 +30,6 @@ namespace ProyectoP5.Presentacion
 
             ConfigurarFormulario();
             CargarProductos();
-            dgvProductos.Resize += (s, e) => RedondearTabla();
-            RedondearTabla();
-            dgvProductos.Paint += dgvProductos_Paint;
 
             // Eventos de botones y Cmb
             cmbCategoria.SelectedIndexChanged += cmbCategoria_SelectedIndexChanged;
@@ -46,12 +43,6 @@ namespace ProyectoP5.Presentacion
             // Estado inicial de los controles
             cmbCategoria_SelectedIndexChanged(null, EventArgs.Empty);
             // Redondeo general 
-            RedondearBoton(btnGuardar, 12);
-            RedondearBoton(bntModificar, 12);
-            RedondearBoton(btnEliminar, 12);
-            RedondearBoton(bntLimpiar, 12);
-            RedondearBoton(btnBuscar, 12);
-            RedondearBoton(btnMenuPrincipal, 12);
 
 
             // Ajustar el diseño al cambiar el tamaño de la ventana
@@ -107,48 +98,7 @@ namespace ProyectoP5.Presentacion
             dgvProductos.RowHeadersVisible = false;
             dgvProductos.ScrollBars = ScrollBars.Vertical;
 
-            // Diseño visual de la tabla
-            dgvProductos.EnableHeadersVisualStyles = false;
 
-            // Encabezados
-            dgvProductos.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(31, 78, 121);
-            dgvProductos.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvProductos.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 10F, FontStyle.Bold);
-            dgvProductos.ColumnHeadersDefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            // Altura del encabezado
-            dgvProductos.ColumnHeadersHeight = 38;
-            dgvProductos.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
-            // Filas
-            dgvProductos.DefaultCellStyle.Font =
-                new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            dgvProductos.DefaultCellStyle.ForeColor =
-                Color.FromArgb(45, 45, 45);
-            dgvProductos.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(0, 120, 215);
-            dgvProductos.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvProductos.DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            // Filas alternadas
-            dgvProductos.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(240, 245, 250);
-
-            // Bordes internos negros
-            dgvProductos.CellBorderStyle =
-                DataGridViewCellBorderStyle.Single;
-            dgvProductos.GridColor = Color.FromArgb(190, 200, 210);
-
-            // Borde exterior: se dibujará redondeado por separado
-            dgvProductos.BorderStyle = BorderStyle.None;
-
-            // Altura de las filas
-            dgvProductos.RowTemplate.Height = 30;
         }
 
         // Habilitar características según la categoría

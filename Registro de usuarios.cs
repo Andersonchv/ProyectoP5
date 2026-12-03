@@ -31,6 +31,20 @@ namespace ProyectoP5.Presentacion
             this.Hide();
         }
 
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool requiere = Gestion_usuarios.RequiereContrasena(comboBox1.Text);
+            txtContrasena.Enabled = requiere;
+            txtConfirmarContrasena.Enabled = requiere;
+            lblContrasena.Enabled = requiere;
+            lblConfirmarContrasena.Enabled = requiere;
+            if (!requiere)
+            {
+                txtContrasena.Clear();
+                txtConfirmarContrasena.Clear();
+            }
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox2.Text) ||
@@ -42,6 +56,18 @@ namespace ProyectoP5.Presentacion
                 return;
             }
 
+            bool requiere = Gestion_usuarios.RequiereContrasena(comboBox1.Text);
+            if (requiere && (string.IsNullOrWhiteSpace(txtContrasena.Text) || txtContrasena.Text.Length < 8))
+            {
+                MessageBox.Show("La contraseña debe tener mínimo 8 caracteres.");
+                return;
+            }
+            if (requiere && txtContrasena.Text != txtConfirmarContrasena.Text)
+            {
+                MessageBox.Show("Las contraseñas no coinciden.");
+                return;
+            }
+
             try
             {
                 Usuario usuario = new Usuario(
@@ -50,14 +76,16 @@ namespace ProyectoP5.Presentacion
                     textBox4.Text.Trim(),
                     comboBox1.Text.Trim());
 
-                Gestion_usuarios.Agregar(usuario);
+                Gestion_usuarios.Agregar(usuario, requiere ? txtContrasena.Text : null);
 
                 MessageBox.Show("Usuario registrado correctamente.", "Registro completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 textBox2.Clear();
                 textBox3.Clear();
                 textBox4.Clear();
-                comboBox1.SelectedItem = null;
+                txtContrasena.Clear();
+                txtConfirmarContrasena.Clear();
+                comboBox1.SelectedIndex = -1;
             }
             catch (Exception ex)
             {
@@ -70,7 +98,9 @@ namespace ProyectoP5.Presentacion
             textBox2.Clear();
             textBox3.Clear();
             textBox4.Clear();
-            comboBox1.SelectedItem = null;
+            txtContrasena.Clear();
+            txtConfirmarContrasena.Clear();
+            comboBox1.SelectedIndex = -1;
         }
 
         private void Registrodeusuarios_FormClosed(object sender, FormClosedEventArgs e)
