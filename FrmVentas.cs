@@ -54,7 +54,7 @@ namespace ProyectoP5
             Shown += (s, e) => CargarDatos();
         }
 
-/// <summary>
+        /// <summary>
         /// Carga clientes y productos desde MySQL.
         /// </summary>
         private bool CargarDatos()
@@ -448,6 +448,16 @@ namespace ProyectoP5
 
         private void FrmVentas_Load(object sender, EventArgs e)
         {
+
+        }
+
+        private void lblTitulo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboClientes_SelectedIndexChanged(object sender, EventArgs e)
+       {
 
         }
     }

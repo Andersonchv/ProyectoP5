@@ -59,5 +59,10 @@ namespace ProyectoP5.Presentacion
                 MessageBox.Show("No se pudo validar el usuario: " + ex.Message, "Error");
             }
         }
+
+        private void lblAcceso_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

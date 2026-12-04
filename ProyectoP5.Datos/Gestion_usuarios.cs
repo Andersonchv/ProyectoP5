@@ -58,11 +58,21 @@ namespace ProyectoP5.Datos
             comando.Parameters.Add("@contrasena", MySqlDbType.VarChar).Value = requiere? (object)ProtegerContrasena(contrasena!): DBNull.Value;
             return comando.ExecuteNonQuery();
         }
+       public static int AgregarClientes(Cliente cliente)
+        {
+            using MySqlConnection conexion = ConexionBD.CrearConexion();
+            using MySqlCommand comando = new MySqlCommand("INSERT INTO clientes" + "(nombre, telefono, correo, activo) " + "VALUES (@nombre, @telefono, @correo, @activo)", conexion);
+            comando.Parameters.Add("@nombre", MySqlDbType.VarChar).Value = cliente.Nombre;
+            comando.Parameters.Add("@telefono", MySqlDbType.VarChar).Value = cliente.Telefono;
+            comando.Parameters.Add("@correo", MySqlDbType.VarChar).Value = cliente.Correo;
+            comando.Parameters.Add("@activo", MySqlDbType.Int32).Value = 1;
+            return comando.ExecuteNonQuery();
+        }
         public static List<Usuario> Obtenertodos()
         {
             List<Usuario> lista = new List<Usuario>();
 
-            String sql = "SELECT id, nombre, telefono, correo, activo, rol FROM usuarios WHERE activo = 1";
+            String sql = "SELECT id, nombre, telefono, correo, activo, rol FROM usuarios WHERE activo = 1 \r\nUNION ALL \r\nSELECT id, nombre, telefono, correo, activo,'4-CLIENTE' AS rol FROM clientes WHERE activo = 1 ";
 
             MySqlConnection conexion = ConexionBD.CrearConexion();
             MySqlCommand comando = new MySqlCommand(sql, conexion);

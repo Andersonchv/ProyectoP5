@@ -70,27 +70,35 @@ namespace ProyectoP5.Presentacion
 
             try
             {
-                Usuario usuario = new Usuario(
-                    textBox2.Text.Trim(),
-                    textBox3.Text.Trim(),
-                    textBox4.Text.Trim(),
-                    comboBox1.Text.Trim());
+                if (comboBox1.Text == "4-CLIENTE")
+                {
+                    Cliente cliente = new Cliente();
+                    cliente.Nombre = textBox2.Text.Trim();
+                    cliente.Telefono = textBox3.Text.Trim();
+                    cliente.Correo = textBox4.Text.Trim();
+                    Gestion_usuarios.AgregarClientes(cliente);
+                    MessageBox.Show("Cliente registrado correctamente.", "Registro completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    Usuario usuario = new Usuario
+                  (textBox2.Text.Trim(),
+                  textBox3.Text.Trim(),
+                  textBox4.Text.Trim(),
+                  comboBox1.Text.Trim());
+                    Gestion_usuarios.Agregar(usuario, requiere ? txtContrasena.Text : null);
+                    MessageBox.Show("Usuario registrado correctamente.", "Registro completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                Gestion_usuarios.Agregar(usuario, requiere ? txtContrasena.Text : null);
-
-                MessageBox.Show("Usuario registrado correctamente.", "Registro completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                textBox2.Clear();
-                textBox3.Clear();
-                textBox4.Clear();
-                txtContrasena.Clear();
-                txtConfirmarContrasena.Clear();
-                comboBox1.SelectedIndex = -1;
+                    textBox2.Clear();
+                    textBox3.Clear();
+                    textBox4.Clear();
+                    txtContrasena.Clear();
+                    txtConfirmarContrasena.Clear();
+                    comboBox1.SelectedIndex = -1;
+                }
             }
             catch (Exception ex)
-            {
-                MessageBox.Show($"No se pudo registrar el usuario:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            { MessageBox.Show($"No se pudo realizar el registro:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -106,6 +114,11 @@ namespace ProyectoP5.Presentacion
         private void Registrodeusuarios_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -20,86 +20,97 @@
             btnIngresar = new Button();
             btnCancelar = new Button();
             SuspendLayout();
-
-            ClientSize = new Size(480, 380);
-            BackColor = Color.FromArgb(245, 247, 250);
-            Font = new Font("Segoe UI", 10F);
-
-            StartPosition = FormStartPosition.CenterScreen;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            Name = "FrmLogin";
-
-            Text = "NexoVentas - Inicio de sesión";
-            lblTitulo.Name = "lblTitulo";
-
-            lblTitulo.Text = "NexoVentas";
-
+            // 
+            // lblTitulo
+            // 
             lblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-
             lblTitulo.ForeColor = Color.FromArgb(35, 55, 85);
-
             lblTitulo.Location = new Point(30, 20);
-
+            lblTitulo.Name = "lblTitulo";
             lblTitulo.Size = new Size(420, 50);
-            lblUsuario.Name = "lblUsuario";
-            lblUsuario.Text = "Usuario:";
-
-            lblUsuario.Location = new Point(30, 120);
-            lblUsuario.AutoSize = true;
-            txtUsuario.Name = "txtUsuario";
-
-            txtUsuario.Location = new Point(30, 145);
-
-            txtUsuario.Size = new Size(420, 30);
-            txtUsuario.TabIndex = 0;
-            lblClave.Name = "lblClave";
-            lblClave.Text = "Clave:";
-
-            lblClave.Location = new Point(30, 205);
-            lblClave.AutoSize = true;
-            txtClave.Name = "txtClave";
-
-            txtClave.Location = new Point(30, 230);
-
-            txtClave.Size = new Size(420, 30);
-            txtClave.UseSystemPasswordChar = true;
-            txtClave.TabIndex = 1;
-            btnIngresar.Name = "btnIngresar";
-
-            btnIngresar.Text = "INGRESAR";
-
-            btnIngresar.Location = new Point(240, 310);
-
-            btnIngresar.Size = new Size(210, 42);
-
-            btnIngresar.BackColor = Color.FromArgb(30, 135, 75);
-            btnIngresar.ForeColor = Color.White;
-            btnIngresar.FlatStyle = FlatStyle.Flat;
-            btnIngresar.UseVisualStyleBackColor = false;
-            btnIngresar.TabIndex = 2;
-            btnIngresar.Click += btnIngresar_Click;
-            btnCancelar.Name = "btnCancelar";
-
-            btnCancelar.Text = "Cancelar";
-
-            btnCancelar.Location = new Point(30, 310);
-
-            btnCancelar.Size = new Size(190, 42);
-            btnCancelar.BackColor = Color.FromArgb(70, 85, 105);
-            btnCancelar.ForeColor = Color.White;
-            btnCancelar.FlatStyle = FlatStyle.Flat;
-            btnCancelar.UseVisualStyleBackColor = false;
-            btnCancelar.DialogResult = DialogResult.Cancel;
-            btnCancelar.TabIndex = 3;
-            AcceptButton = btnIngresar;
-            CancelButton = btnCancelar;
-            lblAcceso.Name = "lblAcceso";
-            lblAcceso.Text = "INICIO DE SESIÓN | Acceso administrativo";
-            lblAcceso.Location = new Point(30, 75);
-            lblAcceso.Size = new Size(420, 25);
+            lblTitulo.TabIndex = 1;
+            lblTitulo.Text = "NexoVentas";
+            lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblAcceso
+            // 
             lblAcceso.ForeColor = Color.FromArgb(70, 85, 105);
+            lblAcceso.Location = new Point(30, 75);
+            lblAcceso.Name = "lblAcceso";
+            lblAcceso.Size = new Size(420, 25);
+            lblAcceso.TabIndex = 0;
+            lblAcceso.Text = "INICIO DE SESIÓN | Acceso administrativo";
+            lblAcceso.Click += lblAcceso_Click;
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.AutoSize = true;
+            lblUsuario.Location = new Point(30, 120);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(59, 19);
+            lblUsuario.TabIndex = 2;
+            lblUsuario.Text = "Usuario:";
+            // 
+            // lblClave
+            // 
+            lblClave.AutoSize = true;
+            lblClave.Location = new Point(30, 205);
+            lblClave.Name = "lblClave";
+            lblClave.Size = new Size(45, 19);
+            lblClave.TabIndex = 3;
+            lblClave.Text = "Clave:";
+            // 
+            // txtUsuario
+            // 
+            txtUsuario.Location = new Point(30, 145);
+            txtUsuario.Name = "txtUsuario";
+            txtUsuario.Size = new Size(420, 25);
+            txtUsuario.TabIndex = 0;
+            // 
+            // txtClave
+            // 
+            txtClave.Location = new Point(30, 230);
+            txtClave.Name = "txtClave";
+            txtClave.Size = new Size(420, 25);
+            txtClave.TabIndex = 1;
+            txtClave.UseSystemPasswordChar = true;
+            // 
+            // btnIngresar
+            // 
+            btnIngresar.BackColor = Color.FromArgb(30, 135, 75);
+            btnIngresar.Cursor = Cursors.Hand;
+            btnIngresar.FlatAppearance.BorderSize = 0;
+            btnIngresar.FlatStyle = FlatStyle.Flat;
+            btnIngresar.ForeColor = Color.White;
+            btnIngresar.Location = new Point(240, 310);
+            btnIngresar.Name = "btnIngresar";
+            btnIngresar.Size = new Size(210, 42);
+            btnIngresar.TabIndex = 2;
+            btnIngresar.Text = "INGRESAR";
+            btnIngresar.UseVisualStyleBackColor = false;
+            btnIngresar.Click += btnIngresar_Click;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.BackColor = Color.FromArgb(70, 85, 105);
+            btnCancelar.Cursor = Cursors.Hand;
+            btnCancelar.DialogResult = DialogResult.Cancel;
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.ForeColor = Color.White;
+            btnCancelar.Location = new Point(30, 310);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(190, 42);
+            btnCancelar.TabIndex = 3;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = false;
+            // 
+            // FrmLogin
+            // 
+            AcceptButton = btnIngresar;
+            BackColor = Color.FromArgb(245, 247, 250);
+            CancelButton = btnCancelar;
+            ClientSize = new Size(480, 380);
             Controls.Add(lblAcceso);
             Controls.Add(lblTitulo);
             Controls.Add(lblUsuario);
@@ -108,14 +119,13 @@
             Controls.Add(txtClave);
             Controls.Add(btnIngresar);
             Controls.Add(btnCancelar);
-            btnIngresar.FlatAppearance.BorderSize = 0;
-            btnIngresar.Cursor = Cursors.Hand;
-            btnCancelar.FlatAppearance.BorderSize = 0;
-            btnCancelar.Cursor = Cursors.Hand;
-            lblTitulo.AutoSize = false;
-            lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
-            lblUsuario.Size = new Size(420, 25);
-            lblClave.Size = new Size(420, 25);
+            Font = new Font("Segoe UI", 10F);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "FrmLogin";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "NexoVentas - Inicio de sesión";
             ResumeLayout(false);
             PerformLayout();
         }

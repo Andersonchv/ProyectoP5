@@ -61,6 +61,7 @@
             pnlFiltros.Padding = new Padding(15);
             pnlFiltros.Size = new Size(1050, 145);
             pnlFiltros.TabIndex = 6;
+            pnlFiltros.Paint += pnlFiltros_Paint;
             // 
             // lblInicio
             // 

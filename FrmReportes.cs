@@ -82,5 +82,10 @@ namespace ProyectoP5.Presentacion
                 $"Unidades vendidas: " +
                 $"{reporte.TotalProductosVendidos}";
         }
+
+        private void pnlFiltros_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

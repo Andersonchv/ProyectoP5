@@ -12,6 +12,11 @@ namespace ProyectoP5.Entidades
         public int Edad { get; set; } = 0;
         public int Credito { get; set; } = 0;
      
+
+        public Cliente()
+        {
+
+        }
         public Cliente(int id,string nombre,string apellido, string telefono, int edad, string correo, int Credito)
         {
             this.Id = id;

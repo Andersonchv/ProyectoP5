@@ -1,9 +1,8 @@
 ﻿
 using System;
 using System.Collections.Generic;
-using MySqlConnector;
 using ProyectoP5.Entidades;
-
+using MySql.Data.MySqlClient;
 namespace ProyectoP5.Datos
 {
     /// <summary>
@@ -23,9 +22,8 @@ namespace ProyectoP5.Datos
             var ventas = new List<VentaHistorialItem>();
 
             using var conexion =
-                VentaConexion.CrearConexion();
+                ConexionBD.CrearConexion();
 
-            conexion.Open();
 
             const string sql = @"
                 SELECT
@@ -41,7 +39,7 @@ namespace ProyectoP5.Datos
                   AND v.fecha < @fin
                 ORDER BY v.fecha DESC, v.id DESC";
 
-            using var comando =
+            MySqlCommand comando =
                 new MySqlCommand(sql, conexion);
 
             comando.Parameters.AddWithValue(
@@ -80,9 +78,9 @@ namespace ProyectoP5.Datos
                 new List<VentaDetalleHistorialItem>();
 
             using var conexion =
-                VentaConexion.CrearConexion();
+                ConexionBD.CrearConexion();
 
-            conexion.Open();
+
 
             const string sql = @"
                 SELECT
