@@ -46,5 +46,16 @@ namespace ProyectoP5.Presentacion
         {
 
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            textBox1.Clear();
+            dgvBuscar.DataSource = Gestion_usuarios.Obtenertodos();
+        }
+
+        private void Consultar_usuario_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

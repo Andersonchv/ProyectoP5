@@ -40,14 +40,25 @@ namespace ProyectoP5.Presentacion
             Actualizar_usuario actualizar_usuario = new Actualizar_usuario();
             actualizar_usuario.Show();
             this.Hide();
-
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             Eliminar_usuarios eliminar_usuarios = new Eliminar_usuarios();
             eliminar_usuarios.Show();
-            this.Hide();    
+            this.Hide();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            FrmMenuPrincipal menu_principal = new FrmMenuPrincipal();
+            menu_principal.Show();
+            this.Hide();
+        }
+
+        private void Gestiondeusuarios_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
