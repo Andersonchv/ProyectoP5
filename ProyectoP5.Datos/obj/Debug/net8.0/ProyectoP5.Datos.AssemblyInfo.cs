@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoP5.Datos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d93dde84da64a0e06063e7bbfdec2cd48d7cb3c5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd0b93c51c73095269a15f4f38b2a5f7f1b9a0c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoP5.Datos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoP5.Datos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
