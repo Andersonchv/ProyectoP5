@@ -6,22 +6,22 @@ using System.Threading.Tasks;
 
 namespace ProyectoP5.Entidades
 {
-   public  class Cliente : Usuario
-    {
-        public string Apellido { get; set; } = string.Empty;
-        public int Edad { get; set; } = 0;
-        public int Credito { get; set; } = 0;
+   public class Cliente : Usuario
+   {
+       public string Apellido { get; set; } = string.Empty;
+       public int Edad { get; set; } = 0;
+       public int Credito { get; set; } = 0;
 
-        public Cliente()
-        {
-        }
+       public Cliente()
+       {
+       }
 
-        public Cliente(string nombre, string telefono, string correo)
-            : base(nombre, telefono, correo, "Cliente")
-        {
-        }
+       public Cliente(string nombre, string telefono, string correo)
+           : base(nombre, telefono, correo, "4-CLIENTE")
+       {
+       }
 
-        public Cliente(int id,string nombre,string apellido, string telefono, int edad, string correo, int Credito)
+       public Cliente(int id,string nombre,string apellido, string telefono, int edad, string correo, int Credito)
         {
             this.Id = id;
             this.Nombre = nombre;

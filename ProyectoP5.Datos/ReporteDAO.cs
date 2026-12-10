@@ -1,4 +1,4 @@
-﻿using MySqlConnector;
+﻿using MySql.Data.MySqlClient;
 using ProyectoP5.Entidades;
 using System;
 using System.Collections.Generic;
@@ -21,9 +21,7 @@ namespace ProyectoP5.Datos
             var ventas = new List<VentaHistorialItem>();
 
             /// Solicitud de datos: Lo pide dentro de un período
-            using var conexion = VentaConexion.CrearConexion();
-
-            conexion.Open();
+            using var conexion = ConexionBD.CrearConexion();
 
             const string sql = @"
                 SELECT
@@ -73,9 +71,7 @@ namespace ProyectoP5.Datos
             DateTime fechaFin)
         {
             /// Solicitud de datos: Lo pide dentro de un período
-            using var conexion = VentaConexion.CrearConexion();
-
-            conexion.Open();
+            using var conexion = ConexionBD.CrearConexion();
 
             const string sql = @"
                 SELECT COALESCE(SUM(dv.cantidad), 0)

@@ -9,12 +9,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ProyectoP5.Presentacion
 {
     public partial class Eliminar_usuarios : Form
     {
         private int idSeleccionado = 0;
+        private string rolSeleccionado = string.Empty;
 
         public Eliminar_usuarios()
         {
@@ -51,6 +53,7 @@ namespace ProyectoP5.Presentacion
 
             DataGridViewRow fila = dgvbuscar.Rows[e.RowIndex];
             idSeleccionado = Convert.ToInt32(fila.Cells[0].Value);
+            rolSeleccionado = Convert.ToString(fila.Cells[nameof(Usuario.Rol)].Value) ?? string.Empty;
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -61,22 +64,37 @@ namespace ProyectoP5.Presentacion
                 return;
             }
 
-            Cliente cliente = new Cliente();
-            cliente.Id = idSeleccionado;
+            Usuario usuario = new Usuario
+            {
+                Id = idSeleccionado,
+                Rol = rolSeleccionado
+            };
 
-            int resultado = Gestion_usuarios.Eliminar(cliente);
+            int resultado = Gestion_usuarios.Eliminar(usuario);
 
             if (resultado > 0)
             {
                 MessageBox.Show("Usuario eliminado correctamente.");
 
                 idSeleccionado = 0;
+                rolSeleccionado = string.Empty;
                 dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
             }
             else
             {
                 MessageBox.Show("No se pudo eliminar el usuario.");
             }
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            textBox1.Clear();
+            dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
+        }
+
+        private void Eliminar_usuarios_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
