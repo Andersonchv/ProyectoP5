@@ -64,5 +64,10 @@ namespace ProyectoP5.Presentacion
         {
 
         }
+
+        private void FrmLogin_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

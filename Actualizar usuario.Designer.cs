@@ -180,7 +180,7 @@
             button3.Name = "button3";
             button3.Size = new Size(185, 38);
             button3.TabIndex = 13;
-            button3.Text = "Atrás al menú";
+            button3.Text = "Volver al menú";
             button3.UseVisualStyleBackColor = false;
             button3.Click += button3_Click;
             // 

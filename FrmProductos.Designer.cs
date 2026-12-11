@@ -33,7 +33,6 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             IblTitulo = new Label();
             panelContenido = new Panel();
-            button2 = new Button();
             btnMenuPrincipal = new Button();
             btnBuscar = new Button();
             bntLimpiar = new Button();
@@ -93,7 +92,6 @@
             // panelContenido
             // 
             panelContenido.BackColor = Color.FromArgb(245, 247, 250);
-            panelContenido.Controls.Add(button2);
             panelContenido.Controls.Add(btnMenuPrincipal);
             panelContenido.Controls.Add(btnBuscar);
             panelContenido.Controls.Add(bntLimpiar);
@@ -109,21 +107,6 @@
             panelContenido.Size = new Size(983, 1000);
             panelContenido.TabIndex = 13;
             panelContenido.Paint += panelContenido_Paint;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.FromArgb(30, 110, 205);
-            button2.Cursor = Cursors.Hand;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 10F);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(278, 871);
-            button2.Name = "button2";
-            button2.Size = new Size(8, 8);
-            button2.TabIndex = 19;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = false;
             // 
             // btnMenuPrincipal
             // 
@@ -610,7 +593,6 @@
         private Button btnEliminar;
         private Button bntModificar;
         private Button btnGuardar;
-        private Button button2;
         private Button btnMenuPrincipal;
     }
 }

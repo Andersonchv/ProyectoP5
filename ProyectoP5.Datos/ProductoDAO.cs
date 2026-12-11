@@ -327,10 +327,27 @@ namespace ProyectoP5.Datos
         {
             using (MySqlConnection conexion = ConexionBD.CrearConexion())
             {
+                
+                const string sqlVentas = @"
+            SELECT COUNT(*)
+            FROM detalle_venta
+            WHERE producto_id = @id";
+
+                using (MySqlCommand cmdVentas = new MySqlCommand(sqlVentas, conexion))
+                {
+                    cmdVentas.Parameters.AddWithValue("@id", id);
+
+                    if (Convert.ToInt32(cmdVentas.ExecuteScalar()) > 0)
+                    {
+                        throw new InvalidOperationException(
+                            "No se puede eliminar el producto porque está asociado a una o más ventas registradas.");
+                    }
+                }
+
                 string consulta = @"
-                UPDATE productos
-                SET activo = 0
-                WHERE id = @id";
+            UPDATE productos
+            SET activo = 0
+            WHERE id = @id";
 
                 using (MySqlCommand comando = new MySqlCommand(consulta, conexion))
                 {
@@ -346,4 +363,4 @@ namespace ProyectoP5.Datos
             }
         }
     }
-}
+    }

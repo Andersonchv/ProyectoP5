@@ -258,8 +258,23 @@ namespace ProyectoP5.Datos
 
         public static int Eliminar(Usuario usuario)
         {
-            string tabla = usuario.Rol == "4-CLIENTE" ? "clientes" : "usuarios";
             using MySqlConnection conexion = ConexionBD.CrearConexion();
+
+            // Los clientes con ventas registradas no se pueden eliminar
+            if (usuario.Rol == "4-CLIENTE")
+            {
+                using MySqlCommand verificar = new MySqlCommand(
+                    "SELECT COUNT(*) FROM ventas WHERE cliente_id = @id", conexion);
+                verificar.Parameters.Add("@id", MySqlDbType.Int32).Value = usuario.Id;
+
+                if (Convert.ToInt32(verificar.ExecuteScalar()) > 0)
+                {
+                    throw new InvalidOperationException(
+                        "No se puede eliminar el cliente porque tiene ventas registradas.");
+                }
+            }
+
+            string tabla = usuario.Rol == "4-CLIENTE" ? "clientes" : "usuarios";
             using MySqlCommand comando = new MySqlCommand(
                 $"UPDATE {tabla} SET activo = 0 WHERE id = @id AND activo = 1", conexion);
             comando.Parameters.Add("@id", MySqlDbType.Int32).Value = usuario.Id;

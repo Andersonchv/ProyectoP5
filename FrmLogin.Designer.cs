@@ -126,6 +126,7 @@
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NexoVentas - Inicio de sesión";
+            Load += FrmLogin_Load;
             ResumeLayout(false);
             PerformLayout();
         }

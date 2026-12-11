@@ -49,5 +49,25 @@ namespace ProyectoP5.Presentacion
             reportes.Show();
             this.Hide();
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            using (FrmLogin login = new FrmLogin())
+        {
+                Hide();
+                if (login.ShowDialog() == DialogResult.OK)
+                {
+                    Show();
+                    }
+                else
+                {
+                    Close();
+                }
+
+            }
+           
+                
+            
+        }
     }
 }

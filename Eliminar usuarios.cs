@@ -70,19 +70,27 @@ namespace ProyectoP5.Presentacion
                 Rol = rolSeleccionado
             };
 
-            int resultado = Gestion_usuarios.Eliminar(usuario);
-
-            if (resultado > 0)
+            try
             {
-                MessageBox.Show("Usuario eliminado correctamente.");
+                int resultado = Gestion_usuarios.Eliminar(usuario);
 
-                idSeleccionado = 0;
-                rolSeleccionado = string.Empty;
-                dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
+                if (resultado > 0)
+                {
+                    MessageBox.Show("Usuario eliminado correctamente.");
+
+                    idSeleccionado = 0;
+                    rolSeleccionado = string.Empty;
+                    dgvbuscar.DataSource = Gestion_usuarios.Obtenertodos();
+                }
+                else
+                {
+                    MessageBox.Show("No se pudo eliminar el usuario.");
+                }
             }
-            else
+            catch (InvalidOperationException ex)
             {
-                MessageBox.Show("No se pudo eliminar el usuario.");
+                MessageBox.Show(ex.Message, "No se puede eliminar",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
